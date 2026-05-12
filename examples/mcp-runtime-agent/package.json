@@ -1,0 +1,12 @@
+{
+  "name": "atbash-mcp-runtime-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node client.mjs"
+  },
+  "dependencies": {
+    "@atbash/sdk": "^0.3.8",
+    "@modelcontextprotocol/sdk": "^1.12.3"
+  }
+}

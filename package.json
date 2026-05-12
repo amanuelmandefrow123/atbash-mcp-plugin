@@ -1,0 +1,49 @@
+{
+  "name": "@atbash/mcp",
+  "version": "0.2.0",
+  "description": "Atbash safety judge exposed as a standalone MCP server",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "atbash-mcp": "dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "atbash",
+    "mcp",
+    "ai-safety",
+    "agent-safety",
+    "model-context-protocol",
+    "judge",
+    "policy"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean"
+  },
+  "dependencies": {
+    "@atbash/sdk": "^0.3.8",
+    "@modelcontextprotocol/sdk": "^1.12.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^25.7.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}
