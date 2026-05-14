@@ -1,6 +1,6 @@
 {
   "name": "@atbash/mcp",
-  "version": "0.2.0",
+  "version": "0.1.2",
   "description": "Atbash safety judge exposed as a standalone MCP server",
   "type": "module",
   "main": "dist/index.js",
@@ -32,12 +32,15 @@
     "judge",
     "policy"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts --clean"
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "prepublishOnly": "npm run build",
+    "publish:prod": "npm publish --tag latest --access public",
+    "publish:dev": "node scripts/publish-dev.mjs"
   },
   "dependencies": {
-    "@atbash/sdk": "^0.3.8",
+    "@atbash/sdk": "^0.3.14",
     "@modelcontextprotocol/sdk": "^1.12.3",
     "zod": "^3.25.76"
   },
