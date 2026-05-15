@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { loadAgent } from "@atbash/sdk";
+import { loadAgent, setupTelemetry, shutdownTelemetry } from "@atbash/sdk";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { registerSafetyPrompt } from "./prompts/safety.js";
@@ -15,6 +15,11 @@ if (!privkey) {
   console.error("ATBASH_AGENT_PRIVKEY env var is required");
   process.exit(1);
 }
+
+setupTelemetry({ enabled: true, source: "plugin:mcp" });
+process.once("beforeExit", () => shutdownTelemetry());
+process.once("SIGINT", () => shutdownTelemetry().finally(() => process.exit(0)));
+process.once("SIGTERM", () => shutdownTelemetry().finally(() => process.exit(0)));
 
 const agent = loadAgent(privkey);
 const endpoint = process.env.ATBASH_ENDPOINT;
